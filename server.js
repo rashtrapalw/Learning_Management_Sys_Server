@@ -23,6 +23,13 @@ const Admin = require('./models/Admin');
   }
 })();
 
+
+
+app.get("/", (req, res) => {
+  res.send("Backend is running successfully 🚀");
+});
+
+
 app.use('/api/auth', require('./routes/auth'));
 app.use('/api/subjects', require('./routes/subjects'));
 app.use('/api', require('./routes/days'));   // days routes use /:subjectId/days etc
