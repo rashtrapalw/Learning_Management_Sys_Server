@@ -4,6 +4,9 @@ const app = express();
 const cors = require('cors');
 const connectDB = require('./config/db');
 
+//added for adminRoutes for new feature 
+const adminRoutes = require('./routes/adminRoutes');
+
 connectDB(process.env.MONGO_URI);
 app.use(cors());
 app.use(express.json());
@@ -24,6 +27,20 @@ app.use('/api/auth', require('./routes/auth'));
 app.use('/api/subjects', require('./routes/subjects'));
 app.use('/api', require('./routes/days'));   // days routes use /:subjectId/days etc
 app.use('/api', require('./routes/links'));  // links routes
+
+
+app.use("/api/ai", require("./routes/ai"));
+
+
+// Use admin routes
+app.use("/api/admin", adminRoutes);
+
+
+// ⭐ Add User & Video routes here
+app.use('/api/user', require('./routes/userRoutes'));
+app.use('/api/video', require('./routes/videoRoutes'));
+
+
 
 const PORT = process.env.PORT || 5000;
 app.listen(PORT, () => console.log(`Server running on ${PORT}`));
